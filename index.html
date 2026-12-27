@@ -29,13 +29,13 @@ html{color-scheme:dark;background:#101229;color:#f5f4ff}body{margin:0}
 #launch progress{width:100%;height:8px;accent-color:#bb92ff}
 </style></head>
 <body><div id="launch"><section>
-<header><img src="mark.png" alt="Мика"><div><small>ДНЕВНИК ТРЕНИРОВОК</small><h1>Secret of<br>Buff Boobs</h1></div></header>
+<header><img src="mark.png" alt="Рокси"><div><small>ДНЕВНИК ТРЕНИРОВОК</small><h1>Secret of<br>Buff Boobs</h1></div></header>
 <div id="install">
 <h2>Установка на iPhone</h2>
 <ol>
 <li><span>Открой эту страницу в <b>Safari</b>. Нажми <b>«Поделиться»</b> <svg width="18" height="20" viewBox="0 0 20 24" fill="none" stroke="#74dbff" stroke-width="2" style="vertical-align:middle"><path d="M5 8H2V22H18V8H15M10 15V2M5 7L10 2L15 7"/></svg> в меню браузера.</span></li>
 <li><span>Выбери <b>«На экран Домой»</b>. Если есть переключатель «Открыть как веб-приложение», включи его.</span></li>
-<li><span>Нажми <b>«Добавить»</b> и открой значок с Микой на экране «Домой».</span></li>
+<li><span>Нажми <b>«Добавить»</b> и открой значок с Рокси на экране «Домой».</span></li>
 </ol>
 <p class="info">В первый раз дождись сообщения «Готово без интернета» в приложении. На загрузку потребуется около 70 МБ.</p>
 <p>Дневник хранится на этом устройстве. Для постоянных записей запускай приложение с иконки. Данные в Safari могут храниться отдельно.</p>
@@ -57,13 +57,13 @@ function openMika(){
   document.getElementById('again').hidden=false
  }
  const css=document.createElement('link')
- css.rel='stylesheet';css.href='mika.css?v=f1491712783e';css.onerror=fail
+ css.rel='stylesheet';css.href='mika.css?v=ff0153efd087';css.onerror=fail
  document.head.append(css)
  const files=['vendor.js','anatomy.js','avatar.js','mika.js']
  meter.max=files.length;meter.value=0
  for(const file of files){
   const script=document.createElement('script')
-  script.async=false;script.src=file+'?v=f1491712783e';script.onerror=fail
+  script.async=false;script.src=file+'?v=ff0153efd087';script.onerror=fail
   script.onload=()=>{meter.value++;if(file==='mika.js'&&document.getElementById('launch'))fail()}
   document.body.append(script)
  }
