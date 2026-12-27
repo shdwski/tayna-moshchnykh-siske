@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101229">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ТМС">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./mark.png"><link rel="icon" href="mark.png">
+<title>ТАЙНА МОЩНЫХ СИСКЕ</title>
+<style>
+html{color-scheme:dark;background:#101229;color:#f5f4ff}body{margin:0}
+#launch{box-sizing:border-box;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 86% 9%,#401c45 0,transparent 52%),linear-gradient(145deg,#101326,#131735);padding:calc(22px + env(safe-area-inset-top)) 21px calc(22px + env(safe-area-inset-bottom));font:16px/1.45 -apple-system,system-ui,sans-serif}
+#launch section{width:min(100%,420px)}
+#launch img{width:88px;border-radius:20px;box-shadow:0 6px 0 #090e23}
+#launch header{display:flex;align-items:center;gap:17px}
+#launch h1{font-size:21px;line-height:1.15;letter-spacing:-.4px;margin:6px 0 0}
+#launch small{color:#7ee7ff;letter-spacing:1.6px;font-size:12px;font-weight:800}
+#launch h2{margin:32px 0 18px;font-size:24px;line-height:1.22}
+#launch ol{padding:0;list-style:none;counter-reset:n;display:grid;gap:15px}
+#launch li{display:flex;align-items:flex-start;gap:14px;counter-increment:n}
+#launch li:before{content:counter(n);font-size:15px;line-height:31px;color:#dacfff;font-weight:bold;text-align:center;min-width:31px;background:#3e3166;border-bottom:3px solid #7955c3}
+#launch p{color:#bbbddc;font-size:14px}
+#launch button{background:#272d51;border:1px solid #69649b;box-shadow:0 4px 0 #090d20;color:white;width:100%;padding:14px 8px;font:inherit;font-weight:bold;cursor:pointer;margin:8px 0}
+#install{display:none}#launch .info{padding:12px 14px;background:#141a35;border-left:3px solid #66d9ff;margin:24px 0 16px}
+#launch progress{width:100%;height:8px;accent-color:#bb92ff}
+</style></head>
+<body><div id="launch"><section>
+<header><img src="mark.png" alt="Мика"><div><small>ДНЕВНИК ТРЕНИРОВОК</small><h1>ТАЙНА МОЩНЫХ<br>СИСКЕ</h1></div></header>
+<div id="install">
+<h2>Установка на iPhone</h2>
+<ol>
+<li><span>Открой эту страницу в <b>Safari</b>. Нажми <b>«Поделиться»</b> <svg width="18" height="20" viewBox="0 0 20 24" fill="none" stroke="#74dbff" stroke-width="2" style="vertical-align:middle"><path d="M5 8H2V22H18V8H15M10 15V2M5 7L10 2L15 7"/></svg> в меню браузера.</span></li>
+<li><span>Выбери <b>«На экран Домой»</b>. Если есть переключатель «Открыть как веб-приложение», включи его.</span></li>
+<li><span>Нажми <b>«Добавить»</b> и открой значок с Микой на экране «Домой».</span></li>
+</ol>
+<p class="info">В первый раз дождись сообщения «Готово без интернета» в приложении. На загрузку потребуется около 70 МБ.</p>
+<p>Дневник хранится на этом устройстве. Для постоянных записей запускай приложение с иконки. Данные в Safari могут храниться отдельно.</p>
+<button onclick="openMika()">Посмотреть в браузере</button>
+</div>
+<div id="starting"><h2 id="bootTitle">Загружаем приложение…</h2><progress id="bootMeter"></progress><p id="bootInfo">При первом запуске нужен интернет.</p><button hidden id="again" onclick="location.reload()">Попробовать ещё раз</button></div>
+</section></div>
+<div id="shell" hidden><aside></aside><main></main></div><div id="overlay"></div><div id="toast" role="status"></div>
+<script>
+const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const homescreen=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches
+function openMika(){
+ document.getElementById('install').style.display='none'
+ document.getElementById('starting').hidden=false
+ const meter=document.getElementById('bootMeter')
+ function fail(){
+  document.getElementById('bootTitle').textContent='Загрузка прервалась'
+  document.getElementById('bootInfo').textContent='Проверь интернет и повтори запуск. Сохранённые данные не изменятся.'
+  document.getElementById('again').hidden=false
+ }
+ const css=document.createElement('link')
+ css.rel='stylesheet';css.href='mika.css?v=5cc90ee5010b';css.onerror=fail
+ document.head.append(css)
+ const files=['vendor.js','anatomy.js','avatar.js','mika.js']
+ meter.max=files.length;meter.value=0
+ for(const file of files){
+  const script=document.createElement('script')
+  script.async=false;script.src=file+'?v=5cc90ee5010b';script.onerror=fail
+  script.onload=()=>{meter.value++;if(file==='mika.js'&&document.getElementById('launch'))fail()}
+  document.body.append(script)
+ }
+}
+if(appleMobile&&!homescreen){
+ document.getElementById('install').style.display='block';document.getElementById('starting').hidden=true
+}else openMika()
+</script></body></html>
+
