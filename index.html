@@ -57,13 +57,13 @@ function openMika(){
   document.getElementById('again').hidden=false
  }
  const css=document.createElement('link')
- css.rel='stylesheet';css.href='mika.css?v=332388723f6f';css.onerror=fail
+ css.rel='stylesheet';css.href='mika.css?v=f9b4dc86f9a5';css.onerror=fail
  document.head.append(css)
  const files=['vendor.js','anatomy.js','avatar.js','mika.js']
  meter.max=files.length;meter.value=0
  for(const file of files){
   const script=document.createElement('script')
-  script.async=false;script.src=file+'?v=332388723f6f';script.onerror=fail
+  script.async=false;script.src=file+'?v=f9b4dc86f9a5';script.onerror=fail
   script.onload=()=>{meter.value++;if(file==='mika.js'&&document.getElementById('launch'))fail()}
   document.body.append(script)
  }
